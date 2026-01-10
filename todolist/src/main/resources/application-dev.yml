@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:devdb;MODE=PostgreSQL
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+  flyway: false

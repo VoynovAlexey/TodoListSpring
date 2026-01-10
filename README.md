@@ -1,5 +1,8 @@
 # 🧩 TODO приложение на Spring Boot
 
+
+![Tests](https://github.com/VoynovAlexey/TodoListJava/actions/workflows/tests.yml/badge.svg)
+
 ## Описание проекта
 
 В этом проекте вы реализуете **веб-приложение для управления списком задач (TODO List)** с использованием **Spring Boot**
