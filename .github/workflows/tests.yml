@@ -12,7 +12,9 @@ jobs:
           distribution: 'temurin'
 
       - name: Make gradlew executable
+        working-directory: ./todolist
         run: chmod +x ./gradlew
 
       - name: Run tests
+        working-directory: ./todolist
         run: ./gradlew test
