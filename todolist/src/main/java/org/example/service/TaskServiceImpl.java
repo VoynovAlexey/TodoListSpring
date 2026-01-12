@@ -22,7 +22,7 @@ import java.time.LocalDate;
 
 
 /**
- * TODO Class Description
+ * Сервис задач
  *
  * @author Alexey Voynov
  * @since 09.01.2026

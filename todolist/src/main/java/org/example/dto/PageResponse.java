@@ -5,7 +5,7 @@ import org.springframework.data.domain.Page;
 import java.util.List;
 
 /**
- * TODO Class Description
+ * Кастомный аналог Page для компактного ответа
  *
  * @author Alexey Voynov
  * @since 10.01.2026

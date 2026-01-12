@@ -1,7 +1,7 @@
 package org.example.exception;
 
 /**
- * TODO Class Description
+ * Ошибка не найденной задачи
  *
  * @author Alexey Voynov
  * @since 10.01.2026

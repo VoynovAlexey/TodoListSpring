@@ -2,12 +2,11 @@ package org.example.dto;
 
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 
 /**
- * TODO Class Description
+ * DTO создания задачи
  *
  * @author Alexey Voynov
  * @since 09.01.2026

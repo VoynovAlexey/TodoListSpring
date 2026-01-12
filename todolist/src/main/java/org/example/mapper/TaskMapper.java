@@ -13,7 +13,7 @@ import static org.mapstruct.ReportingPolicy.ERROR;
 import static org.mapstruct.ReportingPolicy.IGNORE;
 
 /**
- * TODO Class Description
+ * Маппер для DTO и сущности
  *
  * @author Alexey Voynov
  * @since 10.01.2026

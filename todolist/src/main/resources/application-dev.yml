@@ -1,12 +1,13 @@
 spring:
-  datasource:
-    url: jdbc:h2:mem:devdb;MODE=PostgreSQL
-  h2:
-    console:
-      enabled: true
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: validate
     show-sql: true
-
-  flyway: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tododb?stringtype=unspecified
+    username: postgres
+    password: postgres

@@ -3,7 +3,7 @@ package org.example.dto;
 import java.util.List;
 
 /**
- * TODO Class Description
+ * DTO для ответа с ошибкой
  *
  * @author Alexey Voynov
  * @since 10.01.2026

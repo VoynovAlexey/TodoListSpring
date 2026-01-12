@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 
 /**
- * TODO Class Description
+ * Репозиторий для задач
  *
  * @author Alexey Voynov
  * @since 09.01.2026

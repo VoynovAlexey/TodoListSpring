@@ -1,11 +1,9 @@
 package org.example.dto;
 
-import org.example.entity.Task;
-
 import java.time.LocalDate;
 
 /**
- * TODO Class Description
+ * DTO задачи
  *
  * @author Alexey Voynov
  * @since 09.01.2026

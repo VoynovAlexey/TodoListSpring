@@ -11,7 +11,7 @@ import org.hibernate.type.SqlTypes;
 import java.time.LocalDate;
 
 /**
- * TODO Class Description
+ * Сущность задачи
  *
  * @author Alexey Voynov
  * @since 09.01.2026
@@ -37,7 +37,7 @@ public class Task {
     private LocalDate expiryDate;
 
     @Column(nullable = false, columnDefinition = "task_status")
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+//    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     @Enumerated(EnumType.STRING)
     private Status status;
 

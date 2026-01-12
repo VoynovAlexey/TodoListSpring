@@ -5,7 +5,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.LocalDate;
 
 /**
- * TODO Class Description
+ * DTO для обновления задачи
  *
  * @author Alexey Voynov
  * @since 09.01.2026
@@ -13,7 +13,6 @@ import java.time.LocalDate;
 public record UpdateTaskDto(
     String name,
     JsonNullable<String> description,
-// TODO: СДЕЛАТЬ КАСТОМНУЮ ПРОВЕРКУ ДЛЯ ВАЛИДАЦИИ ИЛИ СДЕЛАТЬ ВАЛИДАЦИЮ В СЕРВИСЕ
     JsonNullable<LocalDate> expiryDate,
     Status status
 ) {

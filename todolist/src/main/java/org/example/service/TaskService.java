@@ -10,7 +10,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 
 /**
- * TODO Class Description
+ * Интерфейс сервиса задач
  *
  * @author Alexey Voynov
  * @since 09.01.2026

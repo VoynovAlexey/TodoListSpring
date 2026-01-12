@@ -1,7 +1,7 @@
 package org.example.dto;
 
 /**
- * TODO Class Description
+ * Перечисления с возможными статусами
  *
  * @author Alexey Voynov
  * @since 12.12.2025

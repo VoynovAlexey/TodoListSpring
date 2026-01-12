@@ -5,7 +5,7 @@ import org.example.entity.Task;
 import org.springframework.data.jpa.domain.Specification;
 
 /**
- * TODO Class Description
+ * Спецификация для фильтрации по статусу
  *
  * @author Alexey Voynov
  * @since 09.01.2026
