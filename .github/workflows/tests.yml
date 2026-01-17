@@ -1,0 +1,20 @@
+name: Tests
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-java@v3
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Make gradlew executable
+        working-directory: ./todolist
+        run: chmod +x ./gradlew
+
+      - name: Run tests
+        working-directory: ./todolist
+        run: ./gradlew test
