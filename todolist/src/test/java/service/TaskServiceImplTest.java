@@ -2,7 +2,7 @@ package service;
 
 
 import jakarta.validation.ValidationException;
-import org.example.dto.CreateTaskDto;
+import org.example.dto.CreateTaskRequest;
 import org.example.dto.Status;
 import org.example.dto.TaskDto;
 import org.example.dto.UpdateTaskDto;
@@ -56,40 +56,40 @@ public class TaskServiceImplTest {
 
     @Test
     public void createTask_shouldCreateWithRepo() {
-        CreateTaskDto createTaskDto = new CreateTaskDto("name", "description", LocalDate.now());
+        CreateTaskRequest createTaskRequest = new CreateTaskRequest("name", "description", LocalDate.now());
         Task task = new Task(ID, "name", "description", LocalDate.now(), Status.TODO);
         TaskDto expectedTaskDto = new TaskDto(ID, "name", "description", LocalDate.now(), Status.TODO);
         Mockito.when(taskRepository.save(task)).thenReturn(task);
-        Mockito.when(taskMapper.toTask(createTaskDto)).thenReturn(task);
+        Mockito.when(taskMapper.toTask(createTaskRequest)).thenReturn(task);
         Mockito.when(taskMapper.toTaskDto(task)).thenReturn(expectedTaskDto);
 
-        TaskDto taskDto = taskService.createTask(createTaskDto);
+        TaskDto taskDto = taskService.createTask(createTaskRequest);
 
         Mockito.verify(taskRepository).save(task);
-        Mockito.verify(taskMapper).toTask(createTaskDto);
+        Mockito.verify(taskMapper).toTask(createTaskRequest);
         Assertions.assertEquals(expectedTaskDto, taskDto);
     }
 
     @Test
     public void createTask_shouldThorwValidationException() {
-        CreateTaskDto createTaskDto = new CreateTaskDto("name", "description", LocalDate.now().minusDays(5));
+        CreateTaskRequest createTaskRequest = new CreateTaskRequest("name", "description", LocalDate.now().minusDays(5));
 
-        Assertions.assertThrows(ValidationException.class, () -> taskService.createTask(createTaskDto));
+        Assertions.assertThrows(ValidationException.class, () -> taskService.createTask(createTaskRequest));
     }
 
     @Test
     public void createTask_shouldSaveWithoutDate() {
-        CreateTaskDto createTaskDto = new CreateTaskDto("name", "description", null);
+        CreateTaskRequest createTaskRequest = new CreateTaskRequest("name", "description", null);
         Task task = new Task(ID, "name", "description", LocalDate.now().plusDays(5), Status.TODO);
         TaskDto expectedTaskDto = new TaskDto(ID, "name", "description", LocalDate.now().plusDays(5), Status.TODO);
         Mockito.when(taskRepository.save(task)).thenReturn(task);
-        Mockito.when(taskMapper.toTask(createTaskDto)).thenReturn(task);
+        Mockito.when(taskMapper.toTask(createTaskRequest)).thenReturn(task);
         Mockito.when(taskMapper.toTaskDto(task)).thenReturn(expectedTaskDto);
 
-        TaskDto taskDto = taskService.createTask(createTaskDto);
+        TaskDto taskDto = taskService.createTask(createTaskRequest);
 
         Mockito.verify(taskRepository).save(task);
-        Mockito.verify(taskMapper).toTask(createTaskDto);
+        Mockito.verify(taskMapper).toTask(createTaskRequest);
         Assertions.assertEquals(expectedTaskDto, taskDto);
     }
 
@@ -139,7 +139,7 @@ public class TaskServiceImplTest {
     }
 
     @Test
-    public void updateTask_shouldUpdateEverything() {
+    public void updateTask_shouldUpdatePartialEverything() {
         Task task = new Task(ID, "name", "description", LocalDate.now(), Status.TODO);
         TaskDto expectedTaskDto = new TaskDto(
                 ID,
@@ -157,7 +157,7 @@ public class TaskServiceImplTest {
         Mockito.when(taskRepository.findById(ID)).thenReturn(Optional.of(task));
         Mockito.when(taskMapper.toTaskDto(task)).thenReturn(expectedTaskDto);
 
-        TaskDto taskDto = taskService.updateTask(ID, updateTaskDto);
+        TaskDto taskDto = taskService.updatePartialTask(ID, updateTaskDto);
 
         Mockito.verify(taskRepository).findById(ID);
         Mockito.verify(taskMapper).toTaskDto(task);
@@ -165,14 +165,14 @@ public class TaskServiceImplTest {
     }
 
     @Test
-    public void updateTask_shouldDoNothing() {
+    public void updatePartialTask_shouldDoNothing() {
         Task task = new Task(ID, "name", "description", LocalDate.now(), Status.TODO);
         TaskDto expectedTaskDto = new TaskDto(ID, "name", "description", LocalDate.now(), Status.TODO);
         UpdateTaskDto updateTaskDto = new UpdateTaskDto(null, null, null, null);
         Mockito.when(taskRepository.findById(ID)).thenReturn(Optional.of(task));
         Mockito.when(taskMapper.toTaskDto(task)).thenReturn(expectedTaskDto);
 
-        TaskDto taskDto = taskService.updateTask(ID, updateTaskDto);
+        TaskDto taskDto = taskService.updatePartialTask(ID, updateTaskDto);
 
         Mockito.verify(taskRepository).findById(ID);
         Mockito.verify(taskMapper).toTaskDto(task);

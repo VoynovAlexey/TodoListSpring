@@ -1,6 +1,6 @@
 package org.example.mapper;
 
-import org.example.dto.CreateTaskDto;
+import org.example.dto.CreateTaskRequest;
 import org.example.dto.TaskDto;
 import org.example.entity.Task;
 import org.mapstruct.Mapper;
@@ -9,7 +9,6 @@ import org.mapstruct.MappingConstants;
 
 import java.time.LocalDate;
 
-import static org.mapstruct.ReportingPolicy.ERROR;
 import static org.mapstruct.ReportingPolicy.IGNORE;
 
 /**
@@ -27,7 +26,7 @@ public interface TaskMapper {
     @Mapping(target = "expiryDate",
             source = "expiryDate",
             defaultExpression = "java(LocalDate.now().plusDays(5))")
-    Task toTask(CreateTaskDto createTaskDto);
+    Task toTask(CreateTaskRequest createTaskRequest);
 
     TaskDto toTaskDto(Task task);
 }

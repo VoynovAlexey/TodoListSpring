@@ -25,13 +25,18 @@ public class TaskController {
     private final TaskService taskService;
 
     @PostMapping
-    public ResponseEntity<TaskDto> createTask(@Valid @RequestBody CreateTaskDto createTaskDto) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(taskService.createTask(createTaskDto));
+    public ResponseEntity<TaskDto> createTask(@Valid @RequestBody CreateTaskRequest createTaskRequest) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(taskService.createTask(createTaskRequest));
     }
 
     @PutMapping("/{id}")
-    public TaskDto updateTask(@PathVariable Long id, @RequestBody UpdateTaskDto updateTaskDto) {
-        return taskService.updateTask(id, updateTaskDto);
+    public TaskDto updateFullTask(@PathVariable Long id, @RequestBody UpdateTaskDto updateTaskDto) {
+        return taskService.updateFullTask(id, updateTaskDto);
+    }
+
+    @PatchMapping("/{id}")
+    public TaskDto updatePartialTask(@PathVariable Long id, @RequestBody UpdateTaskDto updateTaskDto) {
+        return taskService.updatePartialTask(id, updateTaskDto);
     }
 
     @DeleteMapping("/{id}")
@@ -47,4 +52,10 @@ public class TaskController {
     ) {
         return PageResponse.of(taskService.filter(status, pageable));
     }
+
+    @GetMapping("/{id}")
+    public TaskDto getById(@RequestParam Long id) {
+        return taskService.getById(id);
+    }
+
 }

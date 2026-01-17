@@ -11,7 +11,7 @@ import java.time.LocalDate;
  * @author Alexey Voynov
  * @since 09.01.2026
  */
-public record CreateTaskDto(
+public record CreateTaskRequest(
 
         @NotBlank(message = "name is required")
         String name,

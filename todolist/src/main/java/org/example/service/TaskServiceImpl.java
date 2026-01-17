@@ -3,7 +3,7 @@ package org.example.service;
 import jakarta.validation.ValidationException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.example.dto.CreateTaskDto;
+import org.example.dto.CreateTaskRequest;
 import org.example.dto.Status;
 import org.example.dto.TaskDto;
 import org.example.dto.UpdateTaskDto;
@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.util.function.Consumer;
 
 
 /**
@@ -38,39 +39,57 @@ public class TaskServiceImpl implements TaskService {
     private final TaskMapper taskMapper;
 
     @Override
-    public TaskDto createTask(CreateTaskDto createTaskDto) {
-        log.info("creating task with name {}", createTaskDto.name());
+    public TaskDto createTask(CreateTaskRequest createTaskRequest) {
+        log.info("creating task with name {}", createTaskRequest.name());
 
-        validateDate(createTaskDto.expiryDate());
+        validateDate(createTaskRequest.expiryDate());
 
         Task savedTask = taskRepository.save(
-                taskMapper.toTask(createTaskDto)
+                taskMapper.toTask(createTaskRequest)
         );
         log.info("task with id {} created", savedTask.getId());
         return taskMapper.toTaskDto(savedTask);
     }
 
     @Override
-    public TaskDto updateTask(Long id, UpdateTaskDto updateTaskDto) {
-        log.info("updating task with id {}", id);
-        Task task = taskRepository.findById(id)
-                .orElseThrow(() -> new TaskNotFoundException(id));
-        if (updateTaskDto.name() != null) {
+    public TaskDto updatePartialTask(Long id, UpdateTaskDto updateTaskDto) {
+        return updateTask(id, task -> {
+            if (updateTaskDto.name() != null) {
+                task.setName(updateTaskDto.name());
+            }
+            if (updateTaskDto.description() != null) {
+                updateTaskDto.description().ifPresent(task::setDescription);
+            }
+            if (updateTaskDto.expiryDate() != null) {
+                updateTaskDto.expiryDate().ifPresent(date -> {
+                    validateDate(date);
+                    task.setExpiryDate(date);
+                });
+            }
+            if (updateTaskDto.status() != null) {
+                task.setStatus(updateTaskDto.status());
+            }
+        });
+    }
+
+    @Override
+    public TaskDto updateFullTask(Long id, UpdateTaskDto updateTaskDto) {
+        return updateTask(id, task -> {
             task.setName(updateTaskDto.name());
-        }
-        if (updateTaskDto.description() != null) {
             updateTaskDto.description().ifPresent(task::setDescription);
-        }
-        if (updateTaskDto.expiryDate() != null) {
             updateTaskDto.expiryDate().ifPresent(date -> {
                 validateDate(date);
                 task.setExpiryDate(date);
             });
-        }
-        if (updateTaskDto.status() != null) {
             task.setStatus(updateTaskDto.status());
-        }
-        log.info("task with id {} updated", id);
+        });
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public TaskDto getById(Long id) {
+        Task task = taskRepository.findById(id)
+                .orElseThrow(() -> new TaskNotFoundException(id));
         return taskMapper.toTaskDto(task);
     }
 
@@ -93,6 +112,17 @@ public class TaskServiceImpl implements TaskService {
         }
         taskRepository.deleteById(id);
         log.info("task with id {} deleted", id);
+    }
+
+    private TaskDto updateTask(Long id, Consumer<Task> updateTaskFunction) {
+        log.info("updating task with id {}", id);
+        Task task = taskRepository.findById(id)
+                .orElseThrow(() -> new TaskNotFoundException(id));
+
+        updateTaskFunction.accept(task);
+
+        log.info("task with id {} updated", id);
+        return taskMapper.toTaskDto(task);
     }
 
     private void validateDate(LocalDate date) {
